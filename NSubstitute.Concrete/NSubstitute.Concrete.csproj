@@ -4,6 +4,7 @@
     <PropertyGroup>
         <PackageOutputPath>$(SolutionDir)Packages/</PackageOutputPath>
         <Version>$(VersionPrefix).$(VersionSuffix)</Version>
+        <NuGetUtilityVersion Condition="'$(NuGetUtilityVersion)' == ''">1.0.13</NuGetUtilityVersion>
         <TargetFramework>netstandard2.0</TargetFramework>
         <LangVersion>12</LangVersion>
         <PackageId>Net4x.NSubstituteConcrete</PackageId>
@@ -36,7 +37,7 @@
         <None Include="../README.md" Pack="true" PackagePath="\" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+        <PackageReference Include="Net4x.Lib.Harmony" Version="2.4.2" />
         <PackageReference Include="NSubstitute" Version="$(NSubstituteVersion).$(VersionBuildSuffix)" />
         <PackageReference Include="Net4x.NuGetUtility" Version="$(NuGetUtilityVersion)" PrivateAssets="All" />
         <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
