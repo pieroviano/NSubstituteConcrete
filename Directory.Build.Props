@@ -1,9 +1,13 @@
 <Project>
-	<Import Project="Directory.Nuget.Props" Condition="'$(DirectoryNuGet)'==''" />
-	<PropertyGroup>
-		<VersionPrefix>$(NSubstituteConcreteVersion)</VersionPrefix>
-		<VersionSuffix>$([System.DateTime]::Now.ToString("yy"))$([System.DateTime]::Now.DayOfYear.ToString("000"))</VersionSuffix>
-		<MinimalDirectoryNuGetProps>true</MinimalDirectoryNuGetProps>
-		<SolutionDir Condition="'$(SolutionDir)'==''">$(MSBuildThisFileDirectory)</SolutionDir>
-	</PropertyGroup>
+    <PropertyGroup>
+        <NuGetUtilityHomeDirectory Condition="'$(NuGetUtilityHomeDirectory)'=='' and '$(NuGetUtilityHome)'!=''">$(NuGetUtilityHome)</NuGetUtilityHomeDirectory>
+        <NuGetUtilityHomeDirectory Condition="'$(NuGetUtilityHomeDirectory)'==''">$([System.Environment]::GetFolderPath(SpecialFolder.UserProfile))/NuGetUtility</NuGetUtilityHomeDirectory>
+    </PropertyGroup>
+    <Import Project="Directory.Nuget.Props" Condition="'$(DirectoryNuGet)'=='' and Exists('Directory.Nuget.Props')" />
+    <Import Project="$(NuGetUtilityHomeDirectory)/Directory.Nuget.Props" Condition="'$(DirectoryNuGet)'=='' and Exists('$(NuGetUtilityHomeDirectory)/Directory.Nuget.Props')" />
+    <PropertyGroup>
+        <VersionPrefix>$(NSubstituteConcreteVersion)</VersionPrefix>
+        <VersionSuffix>$([System.DateTime]::Now.ToString("yy"))$([System.DateTime]::Now.DayOfYear.ToString("000"))</VersionSuffix>
+        <SolutionDir Condition="'$(SolutionDir)'==''">$(MSBuildThisFileDirectory)</SolutionDir>
+    </PropertyGroup>
 </Project>

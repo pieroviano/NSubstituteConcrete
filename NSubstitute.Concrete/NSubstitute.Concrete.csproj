@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
-    <Import Project="$(NuGetPackageRoot)net4x.nugetutility/$(NuGetUtilityVersion)/build/NuGet.Utility.props" Condition="Exists('$(NuGetPackageRoot)net4x.nugetutility/$(NuGetUtilityVersion)/build/NuGet.Utility.props')" />
     <PropertyGroup>
         <PackageOutputPath>$(SolutionDir)Packages/</PackageOutputPath>
         <Version>$(VersionPrefix).$(VersionSuffix)</Version>
-        <NuGetUtilityVersion Condition="'$(NuGetUtilityVersion)' == ''">1.0.16</NuGetUtilityVersion>
+        <NuGetUtilityVersion Condition="'$(NuGetUtilityVersion)' == ''">1.0.20</NuGetUtilityVersion>
         <TargetFramework>netstandard2.0</TargetFramework>
-        <LangVersion>12</LangVersion>
+        <LangVersion>latest</LangVersion>
         <PackageId>Net4x.NSubstituteConcrete</PackageId>
         <Title>NSubstituteConcrete</Title>
         <Description>Extends NSubstitute to support mocking concrete classes and static methods using Harmony runtime patching. Mock non-virtual methods, static methods, and sealed classes with familiar NSubstitute syntax.</Description>
@@ -63,5 +62,4 @@
     <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
         <DefineConstants>$(DefineConstants);NET10_0_OR_GREATER</DefineConstants>
     </PropertyGroup>
-    <Import Project="$(NuGetPackageRoot)net4x.nugetutility/$(NuGetUtilityVersion)/build/NuGet.Utility.targets" Condition="Exists('$(NuGetPackageRoot)net4x.nugetutility/$(NuGetUtilityVersion)/build/NuGet.Utility.targets')" />
 </Project>
